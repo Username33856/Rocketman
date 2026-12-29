@@ -7,8 +7,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Rocket Man">
 <title>Rocket Man</title>
-<meta name="claude:search" content="A personal home page for Rocket Man, a place to nerd around. He rides a rocket across a real star map, above a starship-style console with a seismograph trace, tonight's moon and a telescope eyepiece. Splash page, landing page, star chart.">
-<meta name="description" content="Rocket Man: a place to nerd around. Live seismograph, rocket launches, the space station and tonight's sky near Albuquerque.">
+<meta name="claude:search" content="A personal home page for Rocket Man. He rides a rocket across a real star map, above a starship-style console with a seismograph trace, tonight's moon and a telescope eyepiece. Splash page, landing page, star chart.">
+<meta name="description" content="Rocket Man: live seismograph, rocket launches, the space station and tonight's sky near Albuquerque.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314284f'/%3E%3Cpath d='M4 13C12 7 22 12 28 22 18 24 8 21 4 13Z' fill='%23fff'/%3E%3Cpath d='M4 13c2-2 4-2.600 6-3l1 9C8 18 5 16 4 13Z' fill='%23a83a50'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Michroma;src:url(data:font/woff2;base64,{{MICHROMA}}) format("woff2");font-display:swap}
@@ -22,8 +22,7 @@ a{color:#bfe4fa}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #sky{position:relative;height:clamp(620px,100svh,980px);overflow:hidden;background:linear-gradient(#0a1533,#14306a 52%,#4a5f9b 78%,#a87391 94%)}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 #top{position:relative;z-index:3;padding-top:clamp(24px,5vh,56px);pointer-events:none}#top>*{pointer-events:auto}
-h1{font-size:clamp(34px,5.600vw,72px);line-height:1.05;margin:0}
-#top p{font-size:clamp(18px,1.700vw,23px);margin:10px 0 20px;color:#dbe7f8}
+h1{font-size:clamp(34px,5.600vw,72px);line-height:1.05;margin:0 0 20px}
 .btn,button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:0;border-radius:8px;background:var(--red);color:#fff;font-size:14px;text-decoration:none;cursor:pointer}
 .btn:hover,button:hover{background:#bf4860}
 .quiet{background:#ffffff1f;color:#fff}.quiet:hover{background:#ffffff38}
@@ -83,7 +82,6 @@ footer{padding-block:30px 38px;color:var(--soft);font-size:15px}footer .in{max-w
  <canvas id="stars" aria-hidden="true"></canvas>
  <div id="top" class="pad">
   <h1>Rocket Man</h1>
-  <p>A place to nerd around.</p>
   <div class="row"><a class="btn" href="{{SEISMO}}">See the live seismograph</a><button class="quiet" id="launch">Launch</button><button class="quiet" id="lines" aria-pressed="true">Hide constellations</button></div>
  </div>
  <div id="flight"><div id="bob">
