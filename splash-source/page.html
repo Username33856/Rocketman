@@ -154,7 +154,7 @@ const say=(t,o)=>new Date(t).toLocaleString("en-US",{timeZone:ZONE,...o}),clock=
  sunUp=t=>{const q=planet("Sun",t);return altaz(q.ra,q.dec,t).alt};
 function tonight(now){const noon=now<local(now,12)?local(now-864e5,12):local(now,12);let dusk=noon,dawn;while(sunUp(dusk)>-9)dusk+=3e5;dawn=dusk;while(sunUp(dawn)<=-9)dawn+=3e5;return{noon,dusk,dawn,nine:noon+9*36e5}}
 const night=tonight(Date.now()),nine=night.nine,dark=Date.now()>night.dusk&&Date.now()<night.dawn,shown=dark?Date.now():nine,LAT=CITY.lat*R,lst0=sidereal(shown)+CITY.lon;
-$("note").textContent=dark?"These are the real stars over Albuquerque right now, looking south.":"These are the real stars over Albuquerque at 9 tonight, looking south.";
+$("note").textContent=dark?"These are the real stars over Albuquerque right now, looking south.":"Albuquerque Sky Scene at 9 PM, tonight, looking south";
 let show=true,turn=0;
 function sky(){
  const[g,w,h]=size($("stars")),lst=lst0+turn,k=Math.max(w/2.100,h/1.250),mid=34*R;
