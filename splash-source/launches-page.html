@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Rocket Man">
+<title>Rocket launches | Rocket Man</title>
+<meta name="description" content="Watch rocket launches live, with a countdown, upcoming launches, replays and always-on space video.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314284f'/%3E%3Cpath d='M4 13C12 7 22 12 28 22 18 24 8 21 4 13Z' fill='%23fff'/%3E%3Cpath d='M4 13c2-2 4-2.600 6-3l1 9C8 18 5 16 4 13Z' fill='%23a83a50'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Michroma;src:url(data:font/woff2;base64,{{MICHROMA}}) format("woff2");font-display:swap}
+@font-face{font-family:Saira;font-weight:500;src:url(data:font/woff2;base64,{{SAIRA}}) format("woff2");font-display:swap}
+:root{color-scheme:dark;--night:#0e1d42;--ink:#f3f6fb;--soft:#b9cbe6;--red:#a83a50;--screen:#0a1930}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--night);color:var(--ink);font:500 17px/1.55 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,button,.btn{font-family:Michroma,"Arial Black",sans-serif;font-weight:400}
+a{color:#bfe4fa}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pad{padding-inline:max(5vw,18px)}
+header{background:linear-gradient(#0a1533,#14306a);padding-block:clamp(18px,3vw,34px)}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(25px,4vw,46px);line-height:1.1;margin:0}
+h2{font-size:clamp(17px,1.700vw,22px);line-height:1.25;margin:0}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border:0;border-radius:8px;background:var(--red);color:#fff;font-size:14px;line-height:1.3;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{background:#bf4860}
+.quiet{background:#33475f;color:#fff}.quiet:hover{background:#40587a}.quiet[aria-pressed=true]{background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+main{background:linear-gradient(#94a8c0,#6c819c);padding-block:clamp(18px,2.400vw,34px);border-top:6px solid #c3cfde}
+main .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.unit{background:linear-gradient(#5f7590,#4b607b);border-radius:14px;padding:clamp(12px,1.400vw,20px);box-shadow:inset 0 2px 0 #a9bad0,inset 0 -3px 0 #33455d;display:flex;flex-direction:column;gap:12px}
+.wide{grid-column:1/-1}.stack{display:grid;gap:clamp(16px,2vw,28px)}
+.unit p{margin:0;max-width:68ch}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;align-items:baseline}
+#screen{background:var(--screen);border-radius:9px;box-shadow:inset 0 0 0 3px #263a55;overflow:hidden;aspect-ratio:16/9;max-height:62vh;width:100%;display:grid;place-items:center;text-align:center}
+#screen iframe{width:100%;height:100%;border:0;display:block}
+#idle{padding:18px;display:grid;gap:14px;justify-items:center}
+#play{font-size:clamp(15px,1.800vw,20px);min-height:64px;padding-inline:30px}
+#air{background:var(--red);border-radius:6px;padding:3px 10px;font-size:15px}
+#clock{font:400 clamp(22px,2.900vw,36px)/1.25 Michroma,"Arial Black",sans-serif;font-variant-numeric:tabular-nums}
+small,.soft{font-size:15px;color:#dbe6f5}
+.unit small{display:block}
+#picture{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:9px;background:var(--screen)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.list li{border-top:1px solid #8297b1;padding-top:10px;display:grid;gap:8px}
+.list b{font-weight:500}
+details p{margin-top:6px}summary{cursor:pointer;min-height:32px;color:#dcefff;width:fit-content}
+.list .btn,.list button{font:500 16px/1.2 Saira,system-ui,sans-serif;min-height:44px;padding:8px 16px}
+footer{padding-block:26px 34px;color:var(--soft);font-size:15px}footer .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 40px}footer p{margin:0}
+@media(max-width:760px){main .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="pad"><div class="in"><h1>Rocket launches</h1><a class="btn quiet" href="/">Rocket Man home</a></div></header>
+<main class="pad"><div class="in">
+ <section class="unit wide" id="player">
+  <div class="head"><h2 id="title">Loading the launch schedule</h2><span id="air" hidden>Live now</span></div>
+  <div id="screen"><div id="idle"><p id="hint"></p><button id="play" hidden>Play the stream</button></div></div>
+  <div class="row" id="sources"></div>
+ </section>
+ <div class="stack">
+ <section class="unit">
+  <h2>Countdown</h2>
+  <p id="clock"></p>
+  <p id="name"></p>
+  <p id="when"></p>
+  <p class="soft" id="state"></p>
+ </section>
+ <section class="unit">
+  <h2>Always on</h2>
+  <p>Live space video for when nothing is launching.</p>
+  <div class="row" id="channels"></div>
+ </section>
+ </div>
+ <section class="unit" id="mission">
+  <h2>The mission</h2>
+  <img id="picture" alt="" hidden>
+  <small id="credit"></small>
+  <p id="about"></p>
+  <p class="soft" id="where"></p>
+  <div><a class="btn quiet" id="map" target="_blank" rel="noopener" hidden>Launch site on a map</a></div>
+ </section>
+ <section class="unit">
+  <div class="head"><h2>Coming up</h2><small>Albuquerque time</small></div>
+  <ul class="list" id="next"></ul>
+ </section>
+ <section class="unit">
+  <h2>Recent launches</h2>
+  <ul class="list" id="past"></ul>
+ </section>
+</div></main>
+<footer class="pad"><div class="in"><p>Near Albuquerque, New Mexico</p><p>Launch data and pictures: The Space Devs. Playing a video connects you to YouTube.</p></div></footer>
+
+<script>
+"use strict";{
+const $=i=>document.getElementById(i),ZONE="America/Denver",MIN=6e4;
+/* The Pi looks up which video each channel is sending now. */
+const CHANNELS=[["Earth from the space station","Sen","earth","https://www.youtube.com/@Sen/live"],["NASA live","NASA","nasa","https://www.youtube.com/@NASA/live"],["Launch pad cameras","NASASpaceflight","pads","https://www.youtube.com/@NASASpaceflight/live"]];
+const say=(t,o,zone=ZONE)=>new Date(t).toLocaleString("en-US",{timeZone:zone,...o}),two=v=>String(v).padStart(2,"0");
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const out=(text,url)=>{const a=make("a",text,"btn quiet");a.href=url;a.target="_blank";a.rel="noopener";return a};
+const site=url=>({"x.com":"X","twitter.com":"X"})[new URL(url).hostname.replace(/^www\./,"")]||new URL(url).hostname.replace(/^www\./,"");
+const title=x=>x.name.replace(" | ",", ").replace("Unknown Payload","an unannounced payload");
+/* Days and months are given in UTC, clock times in Albuquerque's time. */
+const when=x=>{const t=Date.parse(x.time);
+ return x.near?`${say(t,{weekday:"long",month:"long",day:"numeric"})} at ${x.near==="hour"?"about ":""}${say(t,{hour:"numeric",minute:"2-digit"})}`
+  :x.precision==="DAY"?`${say(t,{weekday:"long",month:"long",day:"numeric"},"UTC")}, time not set`:`Around ${say(t,{month:"long",year:"numeric"},"UTC")}, date not set`};
+
+let data={},main=null,playing=false,pick=null;            // main: the launch in the countdown; pick: what the screen is set to
+const flying=x=>x.live||x.status==="In Flight";
+function choose(){
+ const now=Date.now(),L=(data.launches?.data||[]).filter(x=>flying(x)||Date.parse(x.time)>now-45*MIN).sort((a,b)=>Date.parse(a.time)-Date.parse(b.time));
+ return[L.find(flying)||L.find(x=>x.near&&x.status==="Go")||L[0]||null,L]}
+
+/* The screen. Nothing is loaded from YouTube before somebody presses play. */
+function start(src,name){
+ const f=make("iframe");f.src=src;f.title=name;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";
+ playing=true;$("title").textContent=name;$("screen").replaceChildren(f)}
+const tube=(id)=>`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1`;
+function mark(b){document.querySelectorAll("#sources button,#channels button").forEach(x=>x.setAttribute("aria-pressed",x===b))}
+function sources(x,first){                                   // one button for each stream of a launch
+ const V=x.videos.filter(v=>v.id),W=x.videos.filter(v=>!v.id);
+ $("sources").replaceChildren(...V.map(v=>{const b=make("button",v.by+(v.language&&v.language!=="en"?` (${v.language})`:""),"quiet");b.onclick=()=>{start(tube(v.id),title(x));mark(b)};if(v===first)b.setAttribute("aria-pressed",true);return b}),
+  ...W.map(v=>out(`${v.by} on ${site(v.url)}`,v.url)))}
+function show(x){                                            // a launch from one of the lists
+ const v=x.videos.find(v=>v.id);pick=x.id;sources(x,v);start(tube(v.id),title(x));$("air").hidden=!flying(x);mark($("sources").querySelector("button"));
+ $("player").scrollIntoView({block:"start"})}
+function idle(){                                             // the screen before anything plays
+ if(playing)return;
+ const x=main;$("air").hidden=!(x&&flying(x));
+ if(!x){$("title").textContent="No launch to show";$("hint").textContent=data.launches?"No launch is on the schedule right now.":"The launch schedule isn't available right now. The channels below still work.";$("play").hidden=true;$("sources").replaceChildren();return}
+ const v=x.videos.find(v=>v.id);pick=x.id;
+ $("title").textContent=(flying(x)?"":"Next: ")+title(x);$("play").hidden=!v;
+ $("hint").textContent=v?(flying(x)?"This launch is on the air.":"Before the broadcast begins, YouTube shows a waiting screen."):x.videos.length?"This stream can't play here. Open it with the button below.":"No stream has been announced for this launch yet.";
+ $("play").onclick=()=>show(x);sources(x)}
+let air="";
+function channels(){                                         // a channel that is off the air gets a link instead
+ const key=JSON.stringify(CHANNELS.map(c=>data[c[2]]?.data));if(key===air)return;air=key;
+ $("channels").replaceChildren(...CHANNELS.map(([name,by,k,url])=>{const id=data[k]?.data;if(!id)return out(`${by} on YouTube`,url);
+  const b=make("button",`${name} (${by})`,"quiet");b.onclick=()=>{pick=null;$("sources").replaceChildren();$("air").hidden=true;start(tube(id),name+(name.startsWith(by)?"":`, from ${by}`));mark(b);$("player").scrollIntoView({block:"start"})};return b}))}
+
+function tick(){
+ const x=main;if(!x){$("clock").textContent="No countdown";for(const i of["name","when","state"])$(i).textContent="";return}
+ const s=Math.floor((Date.parse(x.time)-Date.now())/1e3),a=Math.abs(s),d=Math.floor(a/86400);
+ $("clock").textContent=!x.near?"Date not set":x.status==="Hold"?"On hold":s<0&&!flying(x)&&x.near!=="second"?"Any moment now":x.near==="hour"?(a>129600?`In about ${Math.round(a/86400)} days`:a>5400?`In about ${Math.round(a/3600)} hours`:"Within the hour or so")
+  :`T${s<0?"+":"-"}${d?d+"d ":""}${two(Math.floor(a/3600)%24)}:${two(Math.floor(a/60)%60)}:${two(a%60)}`}
+function brief(){
+ const x=main;$("mission").hidden=!x;if(!x)return;
+ $("name").textContent=`${title(x)}${x.by?", by "+x.by:""}.`;$("when").textContent=when(x)+(x.near?" Albuquerque time":"");$("state").textContent=x.says?"Status: "+x.says:"";
+ const p=$("picture");p.hidden=!x.picture;if(x.picture&&p.src!==x.picture){p.src=x.picture;p.alt="Rocket: "+x.name.split(" | ")[0];p.onerror=()=>{p.hidden=true;$("credit").textContent=""}}
+ $("credit").textContent=x.picture&&x.credit?"Picture: "+x.credit:"";
+ $("about").textContent=x.mission||"No details have been published yet.";
+ $("where").textContent=[[x.pad,x.place].filter(Boolean).join(", "),x.kind&&"Purpose: "+x.kind,x.orbit&&"Destination: "+x.orbit].filter(Boolean).join(". ");
+ $("map").hidden=!x.map;if(x.map)$("map").href=x.map}
+
+const opened=new Set();
+function row(x,old){
+ const l=make("li"),h=make("div"),b=make("b",title(x)),r=make("div","","row"),v=x.videos.find(v=>v.id),w=x.videos.find(v=>!v.id);
+ h.append(b,make("small",old?`${say(Date.parse(x.time),{weekday:"long",month:"long",day:"numeric"})}. ${x.says||""}`:when(x)));if(x.place)h.append(make("small",x.place));l.append(h);
+ if(x.mission){const d=make("details"),k=(old?"p":"n")+x.id;d.open=opened.has(k);d.ontoggle=()=>d.open?opened.add(k):opened.delete(k);d.append(make("summary","About this mission"),make("p",x.mission));l.append(d)}
+ if(v){const p=make("button",old?"Watch the replay":"Open the stream",old?"":"quiet");p.setAttribute("aria-label",`${p.textContent}: ${title(x)}`);p.onclick=()=>show(x);r.append(p)}
+ else if(w)r.append(out(`Watch on ${site(w.url)}`,w.url));
+ else if(old)r.append(make("small","No video available"));
+ if(r.childNodes.length)l.append(r);return l}
+let drawn="";
+function draw(){
+ const[x,L]=choose();main=x;idle();channels();brief();tick();
+ const N=L.filter(y=>y!==x),P=(data.past?.data||[]).filter(y=>y.id!==x?.id),key=JSON.stringify([N,P]);
+ if(key===drawn)return;drawn=key;                            // leave the lists alone while nothing changed
+ $("next").replaceChildren(...(N.length?N.map(y=>row(y)):[make("li","No other launches are listed right now.")]));
+ $("past").replaceChildren(...(P.length?P.map(y=>row(y,true)):[make("li","The list of recent launches isn't available right now.")]))}
+async function gather(){try{const r=await fetch("/api/launches");if(!r.ok)throw 0;data=await r.json()}catch{}draw()}
+gather();setInterval(()=>document.hidden||tick(),1e3);setInterval(()=>document.hidden||gather(),2*MIN);
+document.addEventListener("visibilitychange",()=>document.hidden||gather());
+}
+</script>
+</body>
+</html>

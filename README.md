@@ -114,7 +114,7 @@ We tried this with a professional New Mexico station in place of ours, on 796 qu
 | `app/public.py`, `website.py` | The view-only data and the website |
 | `app/alert.py`, `push.py` | Phone alerts |
 | `app/web/` | The pages and map data |
-| `splash-source/` | The Rocket Man home page. Edit `page.html`, run `python3 build.py` in that folder, then move the new `splash.html` to `app/web/` |
+| `splash-source/` | The Rocket Man home page and its rocket launches page. Edit `page.html` or `launches-page.html`, run `python3 build.py` in that folder, then move the new `splash.html` and `launches.html` to `app/web/` |
 | `docs/` | The instruction manual, the hardware page and pictures |
 | `tests/` | `python3 tests/test_all.py` (also needs obspy) and `bash tests/test_setup.sh` |
 

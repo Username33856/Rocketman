@@ -17,14 +17,17 @@ FILES = {"/": ("site.html", HTML), "/captures": ("site.html", HTML), "/about": (
          "/live": ("index.html", HTML), "/land.json": ("land.json", "application/json"),
          "/map.json": ("map.json", "application/json"), "/faults.json": ("faults.json", "application/json"),
          "/icon.png": ("icon.png", "image/png"), "/manifest.webmanifest": ("manifest.webmanifest", "application/manifest+json")}
-# The home page has its own address. It shows only the front page and the data drawn on it.
+# The home page has its own address. It shows only the front page, the launches page and the data drawn on them.
 HOME = ("rocketman55.net", "www.rocketman55.net")
-HOME_FILES = {"/": ("splash.html", HTML), "/land.json": FILES["/land.json"], "/icon.png": ("rocket.png", "image/png"),
+HOME_FILES = {"/": ("splash.html", HTML), "/launches": ("launches.html", HTML), "/land.json": FILES["/land.json"], "/icon.png": ("rocket.png", "image/png"),
               "/manifest.webmanifest": ("rocket.webmanifest", "application/manifest+json")}
 HOME_DATA = ("/api/traces", "/api/quakes", "/api/space")
 HEADERS = {"X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer",
            "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
                                       "connect-src 'self'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"}
+# Only the launches page may show YouTube's player and the launch pictures of The Space Devs.
+LAUNCH_POLICY = HEADERS["Content-Security-Policy"].replace("img-src 'self' data:", "img-src 'self' data: https://thespacedevs-prod.nyc3.digitaloceanspaces.com") \
+    + "; frame-src https://www.youtube-nocookie.com"
 # What may be asked of the recorder: the allowed settings and how many seconds an answer is reused.
 ROUTES = {"/api/status": ((), 10), "/api/quakes": ((), 60), "/api/map": ((), 60), "/api/site": ((), 30), "/api/captures": ((), 30), "/api/alerts": ((), 10),
           "/api/capture": (("id",), 30), "/api/traces": (("start", "end", "filter", "spec"), 10)}
@@ -44,15 +47,15 @@ class Pages(BaseHTTPRequestHandler):
     timeout = 20
     server_version, sys_version = "Seismograph", ""
 
-    def space(self):
+    def space(self, page="home"):
         """Only the website on its own Pi collects space data."""
 
     def log_message(self, *a):
         pass
 
-    def send(self, code, body=b"", kind="text/plain", age=0, zipped=False):
+    def send(self, code, body=b"", kind="text/plain", age=0, zipped=False, policy=None):
         self.send_response(code)
-        for k, v in HEADERS.items():
+        for k, v in {**HEADERS, **({"Content-Security-Policy": policy} if policy else {})}.items():
             self.send_header(k, v)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
@@ -69,9 +72,10 @@ class Pages(BaseHTTPRequestHandler):
             files = HOME_FILES if home else FILES
             if u.path in files:
                 body, zipped = packed(files[u.path][0])
-                return self.send(200, body, files[u.path][1], 0 if u.path in ("/sw.js", "/alerts") else 300, zipped)
-            if home and u.path == "/api/space":
-                body = self.space()
+                return self.send(200, body, files[u.path][1], 0 if u.path in ("/sw.js", "/alerts") else 300, zipped,
+                                 LAUNCH_POLICY if files[u.path][0] == "launches.html" else None)
+            if home and u.path in ("/api/space", "/api/launches"):
+                body = self.space("launches" if u.path == "/api/launches" else "home")
                 return self.send(200, body, "application/json", 60, True) if body else self.send(404)
             if u.path not in ROUTES or home and u.path not in HOME_DATA:
                 return self.send(404)
@@ -188,7 +192,7 @@ class Relay:
 def handler(relay, space=None):
     return type("Website", (Pages,), {"data": lambda self, path, q: relay.data(path, q),
                                       "join": lambda self, body: pass_on(relay.host, relay.port, "/api/alerts/join", body),
-                                      "space": lambda self: space and space.body()})
+                                      "space": lambda self, page="home": space and space.body(page)})
 
 
 def main():

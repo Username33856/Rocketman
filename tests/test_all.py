@@ -143,6 +143,12 @@ class T(unittest.TestCase):
         for h in ("rocketman55.net","www.rocketman55.net","Rocketman55.net:80"): s.assertIn(b"<h1>Rocket Man</h1>",at("/",h))
         s.assertIn(b"<nav>",at("/","seismo.rocketman55.net"))
         at("/land.json","rocketman55.net")
+        policy=lambda p,h: urllib.request.urlopen(urllib.request.Request(W+p,headers={"Host":h})).headers["Content-Security-Policy"]
+        s.assertIn(b"<h1>Rocket launches</h1>",at("/launches","rocketman55.net")); s.assertIn("frame-src https://www.youtube-nocookie.com",policy("/launches","rocketman55.net"))
+        for p,h in (("/","rocketman55.net"),("/","seismo.rocketman55.net")): s.assertNotIn("youtube",policy(p,h))    # only the launches page may show videos
+        for p in ("/launches","/api/launches"):
+            with s.assertRaises(urllib.error.HTTPError) as e: at(p,"seismo.rocketman55.net")
+            s.assertEqual(e.exception.code,404,p)
         with s.assertRaises(urllib.error.HTTPError) as e: at("/api/quakes","rocketman55.net")
         s.assertEqual(e.exception.code,503)                    # allowed, but the recorder is off here
         with s.assertRaises(urllib.error.HTTPError): at("/api/space","seismo.rocketman55.net")
@@ -586,18 +592,27 @@ class Space(unittest.TestCase):
             if "launches" in u: return json.dumps({"results":[{"name":"R | P","net":"2027-01-01T00:00:00Z","net_precision":{"abbrev":p},"status":{"abbrev":"Go"}} for p in ("SEC","HR","M")]})
             return json.dumps({"hourly":{k:[1] for k in ("time","cloud_cover","wind_speed_10m","temperature_2m","precipitation_probability")}})
         x=space.Space(get); read=lambda: json.loads(gzip.decompress(x.body()))
-        x.refresh(1e6); d=read(); s.assertEqual(len(asked),4); x.refresh(1e6+60); s.assertEqual(len(asked),4)
+        x.refresh(1e6); d=read(); s.assertEqual(len(asked),8); x.refresh(1e6+60); s.assertEqual(len(asked),8)
         s.assertEqual([p["name"] for p in d["people"]["data"]],["Ann"]); s.assertEqual([l["near"] for l in d["launches"]["data"]],["second","hour",None])
-        ok[0]=False; x.refresh(2e6); s.assertEqual(read(),d); s.assertEqual(len(asked),8); x.refresh(2e6+60); s.assertEqual(len(asked),8)
-        x.refresh(2e6+130); s.assertEqual(len(asked),9); s.assertIn("open-meteo",asked[-1]); x.refresh(2e6+250); s.assertEqual(len(asked),9); ok[0]=True; x.refresh(2e6+400); s.assertEqual(len(asked),10); s.assertEqual(x.due["weather"],2e6+4000)
+        ok[0]=False; x.refresh(2e6); s.assertEqual(read(),d); s.assertEqual(len(asked),16); x.refresh(2e6+60); s.assertEqual(len(asked),16)
+        x.refresh(2e6+130); s.assertEqual(len(asked),17); s.assertIn("open-meteo",asked[-1]); x.refresh(2e6+250); s.assertEqual(len(asked),17); ok[0]=True; x.refresh(2e6+400); s.assertEqual(len(asked),18); s.assertEqual(x.due["weather"],2e6+4000)
         s.assertGreaterEqual(min(v[1] for v in space.SOURCES.values()),600)
+        s.assertLess(sum(3600/v[1] for v in space.SOURCES.values() if v[0].startswith(space.LL)),12)      # it allows 15 an hour
+        s.assertNotIn("past",d); s.assertEqual(set(d["launches"]["data"][0]),set(space.BRIEF)); s.assertEqual(set(json.loads(gzip.decompress(x.body("launches")))),set(space.WATCH))
+    def test_launch_streams(s):
+        import space
+        page='<link rel="canonical" href="https://www.youtube.com/watch?v=abcdefghij1">'; s.assertEqual(space.on_air(page+'"isLiveNow":true'),"abcdefghij1"); s.assertIsNone(space.on_air(page)); s.assertIsNone(space.on_air('"isLiveNow":true'))
+        v=lambda url,kind,n: {"url":url,"type":{"name":kind},"priority":n,"publisher":"P"}
+        x={"name":"R | P","net":"2027-01-01T00:00:00Z","status":{"abbrev":"Go","name":"Go for Launch"},"mission":None,"pad":None,"image":{"thumbnail_url":"javascript:alert(1)"},
+           "vid_urls":[v("https://www.youtube.com/watch?v=abcdefghij1","Unofficial Webcast",1),v("https://x.com/i/broadcasts/1","Official Webcast",10),v("https://youtu.be/abcdefghij2?t=5","Official Webcast",11),v("javascript:alert(1)","Official Webcast",0),v("https://evil.example/youtube.com/watch?v=abcdefghij3","Unofficial Webcast",2)]}
+        d,=space.launches({"results":[x]}); s.assertEqual([y["id"] for y in d["videos"]],[None,"abcdefghij2","abcdefghij1",None]); s.assertIsNone(d["picture"]); s.assertIsNone(d["mission"])
 
 class Pages(unittest.TestCase):
     def test_the_script_of_every_page_can_be_read(s):
         import re, shutil
         node=shutil.which("node")
         if not node: s.skipTest("needs node")
-        for f in ("index.html","site.html","splash.html"):
+        for f in ("index.html","site.html","splash.html","launches.html"):
             for x in re.findall(r"<script[^>]*>(.*?)</script>",open(f"{APP}/web/{f}").read(),re.S):
                 with tempfile.NamedTemporaryFile("w",suffix=".js") as t:
                     t.write(x); t.flush(); r=subprocess.run([node,"--check",t.name],capture_output=True,text=True); s.assertEqual(r.returncode,0,f+": "+r.stderr[:300])
