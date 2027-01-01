@@ -236,7 +236,7 @@ function trace(c=$("trace"),q=quake){
 async function listen(){
  if(SAMPLE){quake=SAMPLE;$("when").textContent="Draft only: this is a real 10 minutes recorded earlier tonight. The finished page shows the last 10 minutes, live.";return trace()}
  const e=Math.floor((Date.now()/1000-15)/10)*10;
- try{const r=await fetch(`/api/traces?start=${e-600}&end=${e}&filter=none&spec=0`);if(!r.ok)throw 0;quake=await r.json();$("when").textContent="The last 10 minutes, live. Any burst could be a quake, a truck or a slammed door."}
+ try{const r=await fetch(`/api/traces?start=${e-600}&end=${e}&filter=none&spec=0`);if(!r.ok)throw 0;quake=await r.json();$("when").textContent="The last 10 minutes, live. Some disturbances may be local noise."}
  catch{$("when").textContent=quake?"The seismograph stopped answering. This is the last recording it sent.":"The seismograph is not answering right now. Try again in a minute."}
  trace()}
 listen();if(!SAMPLE)setInterval(()=>document.hidden||listen(),10000);
