@@ -231,7 +231,7 @@ function trace(c=$("trace"),q=quake){
   if(i){g.fillStyle="#1d3353";g.fillRect(0,y,w,1)}
   const fix=c===$("trace")&&GAIN[r.name];
   if(all.length){const m=fix||Math.max(...all,2)*1.080,Y=v=>mid-Math.max(-1,Math.min(1,v/m))*(H/2-14);g.strokeStyle="#a5dcf7";g.lineWidth=1.200;g.beginPath();let on=false;r.lo.forEach((a,k)=>{if(a==null)return;const x=L+(k+.5)*W/r.lo.length,p=Y(r.hi[k]);on?g.lineTo(x,p):g.moveTo(x,p);g.lineTo(x,Y(a));on=true});g.stroke()}
-  g.textAlign="left";g.fillStyle="#fff";g.fillText(r.name==="Vertical"?"Vertical (MEL-2)":r.name==="Horizontal"?"Horizontal (MEL-1)":r.name,L,y+20);if(fix){g.textAlign="right";g.fillStyle="#b9cbe6";g.fillText(`\u00b1${fix} counts`,w-L,y+20)}g.textAlign="center"})
+  g.textAlign="left";g.fillStyle="#fff";const name=r.name==="Vertical"?"Vertical (MEL-2): AS-1 Classroom Seismograph Clone":r.name==="Horizontal"?"Horizontal (MEL-1)":r.name;(g.measureText(name).width>W-(fix?100:0)?name.split(/(?<=:) /):[name]).forEach((s,k)=>g.fillText(s,L,y+20+k*18));if(fix){g.textAlign="right";g.fillStyle="#b9cbe6";g.fillText(`\u00b1${fix} counts`,w-L,y+20)}g.textAlign="center"})
 }
 async function listen(){
  if(SAMPLE){quake=SAMPLE;$("when").textContent="Draft only: this is a real 10 minutes recorded earlier tonight. The finished page shows the last 10 minutes, live.";return trace()}
