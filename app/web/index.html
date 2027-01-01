@@ -215,7 +215,7 @@ const PAD={l:12,r:12,b:26,gap:16};
 function size(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;const W=Math.round(r.right*d)-Math.round(r.left*d),H=Math.round(r.bottom*d)-Math.round(r.top*d),x=c.getContext("2d");if(x.reset&&c.width===W&&c.height===H)x.reset();else{c.width=W;c.height=H}x.setTransform(d,0,0,d,0,0);return[x,r.width,r.height]}
 const dp=()=>devicePixelRatio||1,snap=x=>Math.round(x*dp())/dp(),thin=()=>Math.max(1,Math.round(1.25*dp()))/dp();
 // The line of a tall graph is steeper and needs a wider pen, or it fades.
-const wide=th=>Math.max(1.6,Math.min(3,th/170)),wideRow=rh=>Math.max(1.6,Math.min(3,rh/40)),solidRow=rh=>rh>60?wideRow(rh):1.25;
+const wide=th=>Math.max(1.25,Math.min(3,th/170)),wideRow=rh=>Math.max(1.6,Math.min(3,rh/40)),solidRow=rh=>rh>60?wideRow(rh):1.25;
 const tcols=()=>Math.min(4000,Math.max(300,Math.round(($("plot").clientWidth-PAD.l-PAD.r)*dp())));
 // Lines are drawn on whole screen pixels: each column reaches from its lowest to its highest value.
 const bins=n=>({lo:new Float64Array(n).fill(1/0),hi:new Float64Array(n).fill(-1/0)});

@@ -140,7 +140,7 @@ class T(unittest.TestCase):
         s.assertEqual([x["id"] for x in js(W,"/api/captures")],[one]); js(W,"/api/capture?id="+one); s.assertEqual(code(W,"/api/status"),503)
         s.assertIn(b"<nav>",urllib.request.urlopen(W+"/").read())
         at=lambda p,h: urllib.request.urlopen(urllib.request.Request(W+p,headers={"Host":h})).read()
-        for h in ("rocketman55.net","www.rocketman55.net","Rocketman55.net:80"): s.assertIn(b"<h1>Rocket Man</h1>",at("/",h))
+        for h in ("rocketman55.net","www.rocketman55.net","Rocketman55.net:80"): s.assertIn(b"<h1>Rocketman55.net</h1>",at("/",h))
         s.assertIn(b"<nav>",at("/","seismo.rocketman55.net"))
         at("/land.json","rocketman55.net")
         policy=lambda p,h: urllib.request.urlopen(urllib.request.Request(W+p,headers={"Host":h})).headers["Content-Security-Policy"]
@@ -427,7 +427,7 @@ class T(unittest.TestCase):
         class R: data=staticmethod(lambda p,q:(404,b""))
         h=ThreadingHTTPServer(("127.0.0.1",0),website.handler(R())); threading.Thread(target=h.serve_forever,daemon=True).start(); s.addCleanup(h.server_close); s.addCleanup(h.shutdown)
         def get(p,host): return urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{h.server_port}{p}",headers={"Host":host}))
-        for host,name,start in(("seismo.rocketman55.net","Seismograph","/live"),("rocketman55.net","Rocket Man","/")):
+        for host,name,start in(("seismo.rocketman55.net","Seismograph","/live"),("rocketman55.net","Rocketman55.net","/")):
             m=json.load(get("/manifest.webmanifest",host)); s.assertEqual((m["short_name"],m["start_url"],m["display"]),(name,start,"standalone")); r=get(m["icons"][0]["src"],host); s.assertEqual(r.headers["Content-Type"],"image/png"); s.assertIn("manifest-src 'self'",r.headers["Content-Security-Policy"]); b=r.read(); s.assertEqual(b[:4],b"\x89PNG"); s.assertIn(name.encode(),get(start,host).read())
     def test_one_alert_for_each_new_detection(s):
         from unittest import mock

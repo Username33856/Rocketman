@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Rocket Man">
-<title>Rocket Man</title>
+<meta name="apple-mobile-web-app-title" content="Rocketman55.net">
+<title>Rocketman55.net</title>
 <meta name="claude:search" content="A personal home page for Rocket Man. He rides a rocket across a real star map, above a starship-style console with a seismograph trace, tonight's moon and a telescope eyepiece. Splash page, landing page, star chart.">
-<meta name="description" content="Rocket Man: live seismograph, rocket launches, the space station and tonight's sky near Albuquerque.">
+<meta name="description" content="Rocketman55.net: live seismograph, rocket launches, the space station and tonight's sky near Albuquerque.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314284f'/%3E%3Cpath d='M4 13C12 7 22 12 28 22 18 24 8 21 4 13Z' fill='%23fff'/%3E%3Cpath d='M4 13c2-2 4-2.600 6-3l1 9C8 18 5 16 4 13Z' fill='%23a83a50'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Michroma;src:url(data:font/woff2;base64,{{MICHROMA}}) format("woff2");font-display:swap}
@@ -22,7 +22,7 @@ a{color:#bfe4fa}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #sky{position:relative;height:clamp(620px,100svh,980px);overflow:hidden;background:linear-gradient(#0a1533,#14306a 52%,#4a5f9b 78%,#a87391 94%)}
 #stars{position:absolute;inset:0;width:100%;height:100%}
 #top{position:relative;z-index:3;padding-top:clamp(24px,5vh,56px);pointer-events:none}#top>*{pointer-events:auto}
-h1{font-size:clamp(34px,5.600vw,72px);line-height:1.05;margin:0 0 20px}
+h1{font-size:clamp(min(34px,7.5vw),5.600vw,72px);line-height:1.05;margin:0 0 20px}
 .btn,button{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:0;border-radius:8px;background:var(--red);color:#fff;font-size:14px;text-decoration:none;cursor:pointer}
 .btn:hover,button:hover{background:#bf4860}
 .quiet{background:#ffffff1f;color:#fff}.quiet:hover{background:#ffffff38}
@@ -43,10 +43,11 @@ h1{font-size:clamp(34px,5.600vw,72px);line-height:1.05;margin:0 0 20px}
 #note{position:absolute;z-index:3;right:max(5vw,18px);bottom:14px;margin:0;font-size:14px;color:#cbd8ec;text-align:right;max-width:46ch;line-height:1.4}
 #bridge{background:linear-gradient(#94a8c0,#6c819c);padding-block:clamp(22px,3vw,44px);color:#0d1b33;border-top:6px solid #c3cfde}
 #bridge .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px)}
-#hull{max-width:1240px;margin:0 auto clamp(16px,2vw,26px);display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:#14284f}#hull span:first-child{font:400 clamp(19px,2.300vw,30px)/1.2 Michroma,"Arial Black",sans-serif}#hull i{flex:1 1 60px;height:10px;border-block:3px solid var(--red)}
+#hull{max-width:1240px;margin:0 auto clamp(16px,2vw,26px);display:flex;align-items:center;gap:18px;flex-wrap:wrap;color:#14284f}#hull i{flex:1 1 60px;height:10px;border-block:3px solid var(--red)}
 .unit{background:linear-gradient(#5f7590,#4b607b);border-radius:14px;padding:clamp(12px,1.400vw,20px);color:#fff;box-shadow:inset 0 2px 0 #a9bad0,inset 0 -3px 0 #33455d;display:flex;flex-direction:column;gap:12px}
 .unit.wide{grid-column:1/-1}
 h2{font-size:clamp(17px,1.700vw,22px);line-height:1.25;margin:0}
+.tip{font:500 15px/1.4 Saira,system-ui,sans-serif;color:#dbe6f5;display:inline-block}
 .unit p{margin:0;max-width:68ch}
 .glass{background:var(--screen);border-radius:9px;box-shadow:inset 0 0 0 3px #263a55;overflow:hidden;position:relative}
 .glass canvas{display:block;width:100%}
@@ -56,7 +57,6 @@ h2{font-size:clamp(17px,1.700vw,22px);line-height:1.25;margin:0}
 .keys button{background:#33475f;font:500 16px/1.2 Saira,system-ui,sans-serif;padding:8px 10px;justify-content:center;box-shadow:inset 0 1px 0 #7f94ae}
 .keys button:hover{background:#40587a}.keys button[aria-pressed=true]{background:var(--red);box-shadow:none}
 .fill{flex:1}.fill canvas{position:absolute;inset:0}.fill #moon{height:100%}
-#hull button{background:#33475f}
 #alert{position:sticky;z-index:9;inset:0 auto auto;background:#a3182f;color:#fff;padding:10px max(5vw,18px);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
 #alert[hidden]{display:none}#alert b{font:400 17px/1.3 Michroma,"Arial Black",sans-serif;margin-right:10px}#alert span{flex:1 1 280px}#alert button{background:#fff;color:#8c1428;min-height:44px}
 .red #bridge{background:linear-gradient(#b0596a,#7a3345)}.red .unit{animation:red 2.400s ease-in-out infinite}
@@ -81,7 +81,7 @@ footer{padding-block:30px 38px;color:var(--soft);font-size:15px}footer .in{max-w
 <header id="sky">
  <canvas id="stars" aria-hidden="true"></canvas>
  <div id="top" class="pad">
-  <h1>Rocket Man</h1>
+  <h1>Rocketman55.net</h1>
   <div class="row"><a class="btn" href="{{SEISMO}}">See the live seismograph</a><a class="btn quiet" href="/launches">Watch rocket launches</a><button class="quiet" id="launch">Launch</button><button class="quiet" id="lines" aria-pressed="true">Hide constellations</button></div>
  </div>
  <div id="flight"><div id="bob">
@@ -93,14 +93,14 @@ footer{padding-block:30px 38px;color:var(--soft);font-size:15px}footer .in{max-w
  <p id="note"></p>
 </header>
 
-<main id="bridge" class="pad"><div id="hull"><span>Rocket Man RM-55</span><i></i><button id="drill">Sound red alert</button></div><div class="in">
+<main id="bridge" class="pad"><div id="hull"><i></i></div><div class="in">
  <section class="unit wide">
   <div class="head"><h2>Current Seismic Activity</h2><span id="log">Two home-built seismometers, recording around the clock</span></div>
-  <div class="glass"><canvas id="trace" role="img" aria-label="Ground motion over ten minutes, up and down and side to side"></canvas></div>
+  <div class="glass"><canvas id="trace" role="img" aria-label="Ground motion over ten minutes, vertical and horizontal"></canvas></div>
   <div class="head"><p id="when">Loading the last 10 minutes.</p><a class="btn" href="{{SEISMO}}">Open the full seismograph</a></div>
  </section>
  <section class="unit wide">
-  <div class="head"><h2>Captain's starlog</h2><span id="date"></span></div>
+  <div class="head"><h2>Quake Detection Log <small class="tip">(click event to view trace)</small></h2><span id="date"></span></div>
   <div id="log2"><ul id="entries"></ul><div class="glass"><canvas id="rec" role="img" aria-label="The recording for the chosen log entry"></canvas></div></div>
   <p id="ltext"></p>
  </section>
@@ -176,6 +176,8 @@ $("launch").onclick=()=>{const f=$("flight");if(f.classList.contains("go"))retur
 
 /* Seismograph */
 let quake=null;
+/* Fixed gain of the live traces: how many counts reach the edge. Smaller numbers draw larger waves. The quake log still scales itself. */
+const GAIN={Vertical:200,Horizontal:500};
 function trace(c=$("trace"),q=quake){
  const[g,w,h]=size(c),L=14,W=w-28,B=h-26;if(!q)return;
  const n=q.traces.length,X=t=>L+(t-q.start)/(q.end-q.start)*W,long=q.end-q.start>1e3;
@@ -183,8 +185,9 @@ function trace(c=$("trace"),q=quake){
  const step=long?900:w<560?240:120;for(let t=Math.ceil(q.start/step)*step;t<q.end;t+=step){const x=X(t);g.fillStyle="#1d3353";g.fillRect(x,0,1,B);if(x>34&&x<w-34&&(!long||w>330||t/900%2===0)){g.fillStyle="#b9cbe6";g.fillText(clock(t*1000),x,h-8)}}
  q.traces.forEach((r,i)=>{const H=B/n,y=i*H,mid=y+H/2+10,all=[...r.lo,...r.hi].filter(v=>v!=null).map(Math.abs);
   if(i){g.fillStyle="#1d3353";g.fillRect(0,y,w,1)}
-  if(all.length){const m=Math.max(...all,2)*1.080;g.strokeStyle="#a5dcf7";g.lineWidth=1.200;g.beginPath();let on=false;r.lo.forEach((a,k)=>{if(a==null)return;const x=L+(k+.5)*W/r.lo.length,p=mid-r.hi[k]/m*(H/2-14);on?g.lineTo(x,p):g.moveTo(x,p);g.lineTo(x,mid-a/m*(H/2-14));on=true});g.stroke()}
-  g.textAlign="left";g.fillStyle="#fff";g.fillText(r.name==="Vertical"?"Up and down":r.name==="Horizontal"?"Side to side":r.name,L,y+20);g.textAlign="center"})
+  const fix=c===$("trace")&&GAIN[r.name];
+  if(all.length){const m=fix||Math.max(...all,2)*1.080,Y=v=>mid-Math.max(-1,Math.min(1,v/m))*(H/2-14);g.strokeStyle="#a5dcf7";g.lineWidth=1.200;g.beginPath();let on=false;r.lo.forEach((a,k)=>{if(a==null)return;const x=L+(k+.5)*W/r.lo.length,p=Y(r.hi[k]);on?g.lineTo(x,p):g.moveTo(x,p);g.lineTo(x,Y(a));on=true});g.stroke()}
+  g.textAlign="left";g.fillStyle="#fff";g.fillText(r.name==="Vertical"?"Vertical (MEL-2)":r.name==="Horizontal"?"Horizontal (MEL-1)":r.name,L,y+20);if(fix){g.textAlign="right";g.fillStyle="#b9cbe6";g.fillText(`\u00b1${fix} counts`,w-L,y+20)}g.textAlign="center"})
 }
 async function listen(){
  if(SAMPLE){quake=SAMPLE;$("when").textContent="Draft only: this is a real 10 minutes recorded earlier tonight. The finished page shows the last 10 minutes, live.";return trace()}
@@ -194,15 +197,15 @@ async function listen(){
  trace()}
 listen();if(!SAMPLE)setInterval(()=>document.hidden||listen(),10000);
 
-/* Captain's log and red alert, both from the seismograph's list of the world's quakes. */
-let quakes=[],pick=0,noted=[],recs={},quiet=0,drill=0;
+/* Quake detection log and red alert, both from the seismograph's list of the world's quakes. */
+let quakes=[],pick=0,noted=[],recs={},quiet=0;
 /* The one place that knows how the seismograph reports a match. */
 const oneIn=c=>"1 in "+(+(1/c).toPrecision(2)).toLocaleString();
 const felt=q=>{const r=q.result;return q.type==="earthquake"&&r?.seen&&r.state==="detected"?{sensor:r.sensor,km:r.abq_km,fit:r.fit,both:r.both,chance:r.chance}:null};
 const when=t=>say(t*1000,{month:"long",day:"numeric"})+", "+clock(t*1000);
 async function entry(i){pick=i;[...$("entries").querySelectorAll("button")].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
  const q=noted[i];if(!q)return;const f=felt(q),a=Math.floor(q.time/10)*10;
- $("ltext").textContent=`This is the hour after the quake began, from our ${f.sensor==="Vertical"?"up and down":"side to side"} sensor. The waves match the ones the Albuquerque station recorded${f.both?", on both of our sensors":""} (${f.fit}, where 1 is the same shape). The chance that ordinary background does that is ${oneIn(f.chance)}.`;
+ $("ltext").textContent=`This is the hour after the quake began, from our ${f.sensor==="Vertical"?"vertical":"horizontal"} sensor. The waves match the ones the Albuquerque station recorded${f.both?", on both of our sensors":""} (${f.fit}, where 1 is the same shape). The chance that ordinary background does that is ${oneIn(f.chance)}.`;
  if(!recs[q.id])try{const d=await load(`/api/traces?start=${a}&end=${a+3600}&filter=${f.sensor==="Vertical"?"near":"far"}&spec=0`);recs[q.id]={...d,traces:d.traces.filter(t=>t.name===f.sensor)}}catch{if(pick===i)$("ltext").textContent="That recording didn't load. Tap the entry to try again."}
  if(pick===i)trace($("rec"),recs[q.id])}
 async function log(){
@@ -212,11 +215,11 @@ async function log(){
  if(noted.length)entry(Math.max(0,noted.findIndex(q=>q.id===old)));else $("ltext").textContent="All quiet this week. An entry appears here when our sensors pick up an earthquake.";
  watch()}
 function watch(){
- const big=quakes.filter(q=>q.type==="earthquake"&&q.mag>=6&&Date.now()/1000-q.time<5400&&q.time>quiet).sort((a,b)=>b.mag-a.mag)[0],on=drill||big;
+ const big=quakes.filter(q=>q.type==="earthquake"&&q.mag>=6&&Date.now()/1000-q.time<5400&&q.time>quiet).sort((a,b)=>b.mag-a.mag)[0],on=big;
  document.body.classList.toggle("red",!!on);$("alert").hidden=!on;
- const words=drill?"This is a drill.":big?`Magnitude ${big.mag.toFixed(1)}, ${big.place}, ${Math.max(1,Math.round((Date.now()/1000-big.time)/60))} minutes ago.`:"",rest=drill?" The real one goes off when a magnitude 6 or stronger earthquake has just hit somewhere in the world.":" Its waves are crossing the planet now, so watch the ground motion screen.";
+ const words=big?`Magnitude ${big.mag.toFixed(1)}, ${big.place}, ${Math.max(1,Math.round((Date.now()/1000-big.time)/60))} minutes ago.`:"",rest=" Its waves are crossing the planet now, so watch the ground motion screen.";
  if($("atext").textContent!==words)$("atext").textContent=words;if($("amore").textContent!==rest)$("amore").textContent=rest}
-$("drill").onclick=()=>{drill=1;watch()};$("off").onclick=()=>{if(drill)drill=0;else quiet=Date.now()/1000;watch()};
+$("off").onclick=()=>{quiet=Date.now()/1000;watch()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("alert").hidden)$("off").click()});
 log();setInterval(()=>document.hidden||log(),6e4);
 
